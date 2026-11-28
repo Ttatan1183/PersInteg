@@ -4,7 +4,11 @@ import '../../../core/storage/app_database.dart';
 import '../domain/calendar_event.dart';
 
 class CalendarEventRepository {
-  Future<Isar> get db => AppDatabase.open();
+  CalendarEventRepository(this.userId);
+
+  final String userId;
+
+  Future<Isar> get db => AppDatabase.open(userId);
 
   Future<List<CalendarEvent>> getAllEvents() async {
     final isar = await db;

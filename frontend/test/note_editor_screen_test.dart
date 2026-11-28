@@ -16,6 +16,8 @@ import 'package:persinteg/features/notes/presentation/screens/note_editor_screen
 import 'package:persinteg/features/notes/presentation/screens/notes_list_screen.dart';
 
 class _MemoryNoteRepository extends NoteRepository {
+  _MemoryNoteRepository() : super('test-user');
+
   final List<Note> notes = [];
 
   @override

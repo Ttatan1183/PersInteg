@@ -2,9 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/note_content_codec.dart';
 import '../data/note_repository.dart';
 import '../domain/note_model.dart';
+import '../../auth/presentation/session_controller.dart';
 
 final noteRepositoryProvider = Provider<NoteRepository>(
-  (ref) => NoteRepository(),
+  (ref) => NoteRepository(ref.watch(sessionControllerProvider).requireUserId),
 );
 
 final notesControllerProvider =

@@ -10,6 +10,8 @@ import 'package:persinteg/features/calendar/presentation/screens/calendar_event_
 import 'package:persinteg/features/calendar/presentation/screens/calendar_screen.dart';
 
 class _MemoryCalendarEventRepository extends CalendarEventRepository {
+  _MemoryCalendarEventRepository() : super('test-user');
+
   final List<CalendarEvent> events = [];
 
   @override

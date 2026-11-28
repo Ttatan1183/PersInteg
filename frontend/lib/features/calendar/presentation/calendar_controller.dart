@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/calendar_event_repository.dart';
 import '../data/calendar_reminder_scheduler.dart';
 import '../domain/calendar_event.dart';
+import '../../auth/presentation/session_controller.dart';
 
 final calendarEventRepositoryProvider = Provider<CalendarEventRepository>(
-  (ref) => CalendarEventRepository(),
+  (ref) => CalendarEventRepository(
+    ref.watch(sessionControllerProvider).requireUserId,
+  ),
 );
 
 final calendarReminderSchedulerProvider = Provider<CalendarReminderScheduler>(

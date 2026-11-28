@@ -12,6 +12,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../auth/presentation/session_controller.dart';
 import '../../data/note_content_codec.dart';
 import '../../domain/note_attachment.dart';
 import '../../domain/note_model.dart';
@@ -335,10 +336,11 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
 
     try {
       _noteUuid ??= DateTime.now().microsecondsSinceEpoch.toString();
+      final userId = ref.read(sessionControllerProvider).requireUserId;
       final documents = await getApplicationDocumentsDirectory();
       final separator = Platform.pathSeparator;
       final attachmentsDirectory = Directory(
-        '${documents.path}${separator}notes$separator$_noteUuid$separator'
+        '${documents.path}${separator}notes$separator$userId$separator$_noteUuid$separator'
         'attachments',
       );
       await attachmentsDirectory.create(recursive: true);

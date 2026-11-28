@@ -4,8 +4,12 @@ import '../../../core/storage/app_database.dart';
 import '../domain/note_model.dart';
 
 class NoteRepository {
+  NoteRepository(this.userId);
+
+  final String userId;
+
   /// Inicializa la base de datos Isar en el directorio del dispositivo
-  Future<Isar> get db => AppDatabase.open();
+  Future<Isar> get db => AppDatabase.open(userId);
 
   /// Obtiene todas las notas guardadas
   Future<List<Note>> getAllNotes() async {

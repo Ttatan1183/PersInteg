@@ -6,7 +6,11 @@ import '../domain/project.dart';
 import '../domain/project_task.dart';
 
 class ProjectRepository {
-  Future<Isar> get db => AppDatabase.open();
+  ProjectRepository(this.userId);
+
+  final String userId;
+
+  Future<Isar> get db => AppDatabase.open(userId);
 
   Future<List<Project>> getProjects() async {
     final isar = await db;

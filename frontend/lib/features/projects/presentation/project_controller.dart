@@ -8,6 +8,7 @@ import '../data/project_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_task.dart';
 import '../domain/project_task_rules.dart';
+import '../../auth/presentation/session_controller.dart';
 
 String generateProjectLocalUuid() {
   final randomPart = Random.secure().nextInt(1 << 32);
@@ -15,7 +16,8 @@ String generateProjectLocalUuid() {
 }
 
 final projectRepositoryProvider = Provider<ProjectRepository>(
-  (ref) => ProjectRepository(),
+  (ref) =>
+      ProjectRepository(ref.watch(sessionControllerProvider).requireUserId),
 );
 
 final projectsControllerProvider =
