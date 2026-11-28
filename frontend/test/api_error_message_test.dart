@@ -9,8 +9,8 @@ import 'package:persinteg/core/session_expiration.dart';
 import 'package:persinteg/core/storage/secure_storage_service.dart';
 import 'package:persinteg/features/auth/data/auth_repository.dart';
 import 'package:persinteg/features/auth/presentation/auth_controller.dart';
-import 'package:persinteg/features/auth/presentation/screens/login_screen.dart';
 import 'package:persinteg/features/auth/presentation/session_controller.dart';
+import 'package:persinteg/main.dart' as app;
 
 void main() {
   group('apiErrorMessage', () {
@@ -87,16 +87,7 @@ void main() {
     tester,
   ) async {
     final repository = _FakeAuthRepository(loginError: _dioError(429));
-    final session = _createSessionController(repository);
-    final controller = AuthController(repository, session);
-    addTearDown(session.dispose);
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [authControllerProvider.overrideWith((ref) => controller)],
-        child: const MaterialApp(home: LoginScreen()),
-      ),
-    );
+    await _pumpApp(tester, repository);
 
     await tester.enterText(
       find.byType(TextFormField).at(0),
@@ -119,16 +110,7 @@ void main() {
     tester,
   ) async {
     final repository = _FakeAuthRepository();
-    final session = _createSessionController(repository);
-    final controller = AuthController(repository, session);
-    addTearDown(session.dispose);
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [authControllerProvider.overrideWith((ref) => controller)],
-        child: const MaterialApp(home: LoginScreen()),
-      ),
-    );
+    await _pumpApp(tester, repository);
 
     final modeToggle = find.byType(GestureDetector).last;
     await tester.ensureVisible(modeToggle);
@@ -141,10 +123,15 @@ void main() {
 
     expect(find.text('El nombre es obligatorio.'), findsOneWidget);
     expect(find.text('Correo electrónico inválido.'), findsOneWidget);
+    final passwordError = find.text('Mínimo 8 caracteres');
+    expect(passwordError, findsOneWidget);
+    final emailField = tester.element(find.byType(TextFormField).first);
+    expect(Theme.of(emailField).inputDecorationTheme.errorMaxLines, 3);
     expect(
-      find.text('La contraseña debe tener al menos 8 caracteres.'),
-      findsOneWidget,
+      tester.getRect(passwordError).bottom,
+      lessThan(tester.getRect(registerButton).top),
     );
+    expect(tester.takeException(), isNull);
     expect(repository.registerCalls, 0);
   });
 
@@ -195,6 +182,25 @@ void main() {
       expect(deleteCalls, 0);
     },
   );
+}
+
+Future<void> _pumpApp(
+  WidgetTester tester,
+  _FakeAuthRepository repository,
+) async {
+  final session = _createSessionController(repository);
+  await session.restore();
+  final controller = AuthController(repository, session);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sessionControllerProvider.overrideWith((ref) => session),
+        authControllerProvider.overrideWith((ref) => controller),
+      ],
+      child: const app.PersIntegApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
 }
 
 DioException _dioError(int statusCode, {Object? data}) {

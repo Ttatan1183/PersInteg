@@ -204,9 +204,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             hint: '••••••••',
             controller: _passwordController,
             isPassword: true,
-            validator: (value) => (value?.length ?? 0) >= 8
-                ? null
-                : 'La contraseña debe tener al menos 8 caracteres.',
+            validator: (value) =>
+                (value?.length ?? 0) >= 8 ? null : 'Mínimo 8 caracteres',
           ),
           const SizedBox(height: 32),
 

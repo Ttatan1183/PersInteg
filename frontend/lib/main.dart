@@ -25,6 +25,7 @@ class PersIntegApp extends ConsumerWidget {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.background,
+      inputDecorationTheme: const InputDecorationTheme(errorMaxLines: 3),
       colorScheme:
           ColorScheme.fromSeed(
             seedColor: AppColors.brand,
