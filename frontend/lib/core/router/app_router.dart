@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../features/auth/presentation/screens/login_screen.dart';
 // Importamos tu Dashboard original
@@ -13,13 +14,33 @@ import '../../features/calendar/presentation/screens/calendar_screen.dart';
 import '../../features/projects/presentation/screens/project_detail_screen.dart';
 import '../../features/projects/presentation/screens/project_task_editor_screen.dart';
 import '../../features/projects/presentation/screens/projects_screen.dart';
+import '../../features/auth/presentation/session_controller.dart';
 import '../layout/main_layout.dart';
 
+String? sessionRedirect({
+  required String location,
+  required bool isAuthenticated,
+}) {
+  if (!isAuthenticated) {
+    return location == '/login' ? null : '/login';
+  }
+  if (location == '/login' || location == '/') {
+    return '/hoy';
+  }
+  return null;
+}
+
 final goRouterProvider = Provider<GoRouter>((ref) {
+  final session = ref.read(sessionControllerProvider);
   return GoRouter(
     initialLocation: '/login',
+    refreshListenable: session,
+    redirect: (context, state) => sessionRedirect(
+      location: state.matchedLocation,
+      isAuthenticated: session.isAuthenticated,
+    ),
     routes: [
-      GoRoute(path: '/', redirect: (context, state) => '/login'),
+      GoRoute(path: '/', builder: (context, state) => const SizedBox.shrink()),
 
       GoRoute(
         path: '/login',
