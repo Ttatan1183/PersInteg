@@ -28,6 +28,8 @@ flutter build apk --release --dart-define=API_BASE_URL=https://api.example.com
 ```
 
 No uses URLs HTTP ni hosts de desarrollo en una compilación de producción.
+El tráfico HTTP está permitido solo en el manifiesto Android de depuración;
+las compilaciones release mantienen la política de Android y requieren HTTPS.
 
 ## Ejecutar y validar
 
