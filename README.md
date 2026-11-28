@@ -1,41 +1,56 @@
-# AppPersonal
-Una aplicación personal todo en uno que combine notas, calendario, gestión de proyectos y finanzas personales, diferenciada de otras apps del mercado por tener IA integrada de forma transversal (no como un chatbot aparte, sino como un asistente que conecta los 4 módulos entre sí). 
-
-
 # PersInteg
 
-Sistema personal todo-en-uno con IA integrada: notas, calendario, 
-organizador de proyectos y contabilidad de gastos.
+Aplicación personal de productividad para organizar notas, calendario y proyectos.
+El desarrollo prioriza Android y el almacenamiento local; el backend proporciona
+la base para autenticación y servicios en la nube futuros.
 
-## Stack
-- Frontend: Flutter (Dart) — móvil primero, web más adelante
-- Backend: NestJS (Node.js/TypeScript)
-- Base de datos: PostgreSQL + Prisma ORM
-- Autenticación: JWT
+## Estado
 
-## Arquitectura
-- Frontend: Feature-first (`lib/features/<modulo>/data|domain|presentation`)
-- Backend: Modular por dominio (`src/<modulo>/controller|service|dto`)
-- Comunicación: REST API en JSON
+En desarrollo; todavía no está preparada para una publicación pública.
 
-## Módulos
-- [ ] Notas
-- [ ] Calendario
-- [ ] Proyectos (Kanban)
-- [ ] Finanzas
-- [ ] Motor de conexiones IA
+### Funcionalidad disponible
 
- Estado del proyecto
- En desarrollo — Fase: estructura inicial
+- **Notas:** edición enriquecida, organización, búsqueda, dictado y adjuntos.
+- **Calendario:** eventos, vistas, recurrencias, conflictos y recordatorios locales.
+- **Proyectos:** proyectos, tareas, subtareas, dependencias, checklist y progreso.
+- **Backend:** API NestJS con registro e inicio de sesión mediante JWT.
 
-## Cómo correr el proyecto
-### Frontend
+Los datos de notas, calendario y proyectos se guardan localmente con Isar. Finanzas,
+sincronización en la nube e integraciones externas están pendientes. La IA sigue
+siendo parte de la visión futura, pero **no está implementada ni hay dependencias
+de proveedores de IA en el código actual**.
 
+## Arquitectura y tecnologías
+
+- **Frontend:** Flutter/Dart, organizado por funcionalidades en
+  `frontend/lib/features`.
+- **Persistencia móvil:** Isar.
+- **Backend:** NestJS/TypeScript, PostgreSQL y Prisma.
+- **Autenticación:** JWT.
+
+## Desarrollo local
+
+### Aplicación Flutter
+
+```powershell
+Set-Location .\frontend
+flutter pub get
+flutter test
+flutter run
+```
+
+En Windows, si la ruta del repositorio contiene comas y Gradle no puede
+ejecutarse, crea una unidad temporal con `subst T: "RUTA_DEL_REPOSITORIO"` y
+ejecuta los comandos desde `T:\frontend`.
 
 ### Backend
-\`\`\`
-cd backend
-npm install
-npx prisma migrate dev
-npm run start:dev
-\`\`\`
+
+Consulta [backend/README.md](backend/README.md) para configurar PostgreSQL y las
+variables locales. No subas archivos `.env` ni credenciales al repositorio.
+
+## Próximos pasos antes de publicar
+
+- Completar Finanzas y decidir la estrategia de sincronización.
+- Revisar configuración de producción, privacidad y recuperación de cuenta.
+- Configurar CI, pruebas para los módulos y proceso de publicación móvil.
+- Implementar IA solo cuando se priorice y se definan sus límites y proveedores.

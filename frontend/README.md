@@ -1,17 +1,30 @@
-# persinteg
+# PersInteg — aplicación móvil
 
-A new Flutter project.
+Cliente Flutter de PersInteg, desarrollado primero para Android. La estructura
+`lib/features` separa las funcionalidades de Notas, Calendario, Proyectos y
+autenticación; `lib/core` contiene navegación, tema y almacenamiento compartido.
 
-## Getting Started
+## Requisitos
 
-This project is a starting point for a Flutter application.
+- Flutter y Dart compatibles con las versiones declaradas en `pubspec.yaml`.
+- Android Studio y un emulador Android o dispositivo con depuración USB.
 
-A few resources to get you started if this is your first Flutter project:
+## Ejecutar y validar
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Para seleccionar un dispositivo concreto, consulta `flutter devices` y usa
+`flutter run -d <device-id>`.
+
+## Persistencia
+
+Notas, eventos de calendario y proyectos se guardan localmente con Isar. No
+borres ni recrees la base de datos de la aplicación para actualizar el código:
+eso podría eliminar los datos almacenados en el dispositivo.
+
+La integración con IA y la sincronización remota no están implementadas.
