@@ -13,20 +13,28 @@ export class RegisterDto {
   @Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
   )
-  @IsEmail()
+  @IsEmail({}, { message: 'Correo electrónico inválido.' })
   email: string;
 
-  @IsString()
-  @MinLength(8)
-  @MaxLength(72)
-  @Validate(MaxUtf8Bytes, [72])
+  @IsString({ message: 'La contraseña debe ser texto.' })
+  @MinLength(8, {
+    message: 'La contraseña debe tener al menos 8 caracteres.',
+  })
+  @MaxLength(72, {
+    message: 'La contraseña no puede superar los 72 caracteres.',
+  })
+  @Validate(MaxUtf8Bytes, [72], {
+    message: 'La contraseña no puede superar los 72 bytes en UTF-8.',
+  })
   password: string;
 
   @Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim() : value,
   )
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
+  @IsString({ message: 'El nombre debe ser texto.' })
+  @IsNotEmpty({ message: 'El nombre es obligatorio.' })
+  @MaxLength(100, {
+    message: 'El nombre no puede superar los 100 caracteres.',
+  })
   name: string;
 }

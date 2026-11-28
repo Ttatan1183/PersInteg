@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
+import 'core/network/api_error_message.dart';
 import 'core/router/app_router.dart'; // Importamos el router
 import 'features/auth/presentation/session_controller.dart';
 import 'core/theme/app_colors.dart';
@@ -55,7 +56,7 @@ class PersIntegApp extends ConsumerWidget {
               children: [
                 const Text('No se pudo restaurar la sesión.'),
                 const SizedBox(height: 12),
-                Text(initializationError.toString()),
+                Text(apiErrorMessage(initializationError)),
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => unawaited(session.retryRestore()),

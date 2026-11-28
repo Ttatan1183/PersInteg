@@ -26,15 +26,11 @@ class AuthRepository {
   final Dio _dio;
 
   Future<AuthSession> login(String email, String password) async {
-    try {
-      final response = await _dio.post(
-        '/auth/login',
-        data: {'email': email, 'password': password},
-      );
-      return _readAuthSession(response.data);
-    } on DioException catch (error) {
-      throw _handleError(error);
-    }
+    final response = await _dio.post(
+      '/auth/login',
+      data: {'email': email, 'password': password},
+    );
+    return _readAuthSession(response.data);
   }
 
   Future<AuthSession> register(
@@ -42,15 +38,11 @@ class AuthRepository {
     String password,
     String name,
   ) async {
-    try {
-      final response = await _dio.post(
-        '/auth/register',
-        data: {'email': email, 'password': password, 'name': name},
-      );
-      return _readAuthSession(response.data);
-    } on DioException catch (error) {
-      throw _handleError(error);
-    }
+    final response = await _dio.post(
+      '/auth/register',
+      data: {'email': email, 'password': password, 'name': name},
+    );
+    return _readAuthSession(response.data);
   }
 
   Future<AuthUser> getCurrentUser() async {
@@ -90,19 +82,5 @@ class AuthRepository {
       return value;
     }
     throw FormatException('The $fieldName response is not an object.');
-  }
-
-  String _handleError(DioException error) {
-    final responseData = error.response?.data;
-    if (responseData is Map<String, Object?>) {
-      final message = responseData['message'];
-      if (message is String) {
-        return message;
-      }
-      if (message is List<Object?>) {
-        return message.whereType<String>().join(', ');
-      }
-    }
-    return 'Error de conexión. Verifica tu internet o el servidor.';
   }
 }

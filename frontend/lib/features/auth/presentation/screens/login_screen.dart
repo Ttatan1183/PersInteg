@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/network/api_error_message.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../auth_controller.dart'; // Importante: Asegúrate de que esta ruta sea correcta
 
@@ -23,6 +24,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _nameController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -69,7 +71,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                error.toString(),
+                apiErrorMessage(
+                  error,
+                  isLogin: _currentState == AuthState.login,
+                ),
                 style: GoogleFonts.outfit(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -96,7 +101,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             children: [
               _buildTopBrand(),
               const SizedBox(height: 48),
-              _buildAuthCard(isLoading),
+              Form(key: _formKey, child: _buildAuthCard(isLoading)),
             ],
           ),
         ),
@@ -171,6 +176,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               label: 'NOMBRE',
               hint: 'Tu nombre completo',
               controller: _nameController,
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'El nombre es obligatorio.'
+                  : null,
             ),
             const SizedBox(height: 20),
           ],
@@ -180,6 +188,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             label: 'EMAIL',
             hint: 'tu@email.com',
             controller: _emailController,
+            validator: (value) {
+              final email = value?.trim() ?? '';
+              final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+              return emailPattern.hasMatch(email)
+                  ? null
+                  : 'Correo electrónico inválido.';
+            },
           ),
           const SizedBox(height: 20),
 
@@ -189,6 +204,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             hint: '••••••••',
             controller: _passwordController,
             isPassword: true,
+            validator: (value) => (value?.length ?? 0) >= 8
+                ? null
+                : 'La contraseña debe tener al menos 8 caracteres.',
           ),
           const SizedBox(height: 32),
 
@@ -223,6 +241,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         onPressed: isLoading
             ? null
             : () async {
+                if (!_formKey.currentState!.validate()) {
+                  return;
+                }
                 final isLogin = _currentState == AuthState.login;
 
                 // Llamada a nuestro controlador Riverpod
@@ -299,12 +320,14 @@ class _CustomInputField extends StatelessWidget {
   final String hint;
   final TextEditingController controller;
   final bool isPassword;
+  final String? Function(String?)? validator;
 
   const _CustomInputField({
     required this.label,
     required this.hint,
     required this.controller,
     this.isPassword = false,
+    this.validator,
   });
 
   @override
@@ -322,9 +345,10 @@ class _CustomInputField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        TextField(
+        TextFormField(
           controller: controller,
           obscureText: isPassword,
+          validator: validator,
           style: GoogleFonts.outfit(color: AppColors.textPrimary),
           decoration: InputDecoration(
             hintText: hint,
