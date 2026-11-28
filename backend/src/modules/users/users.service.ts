@@ -46,6 +46,10 @@ export class UsersService {
     return this.toResponseDto(this.toEntity(user));
   }
 
+  async deleteById(userId: string): Promise<void> {
+    await this.prisma.user.delete({ where: { id: userId } });
+  }
+
   private toEntity(user: UserSafe): UserEntity {
     return new UserEntity(
       user.id,

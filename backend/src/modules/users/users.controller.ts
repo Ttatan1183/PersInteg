@@ -1,4 +1,11 @@
-import { Controller, Get, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  UseGuards,
+} from '@nestjs/common';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { UsersService } from './users.service';
@@ -15,8 +22,10 @@ export class UsersController {
     return this.usersService.findById(user.userId);
   }
 
-  @Get(':id')
-  getById(@Param('id') id: string): Promise<UserResponseDto> {
-    return this.usersService.findById(id);
+  @UseGuards(JwtAuthGuard)
+  @Delete('me')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteMe(@CurrentUser() user: AuthenticatedUser): Promise<void> {
+    await this.usersService.deleteById(user.userId);
   }
 }
