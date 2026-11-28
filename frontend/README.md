@@ -9,17 +9,36 @@ autenticación; `lib/core` contiene navegación, tema y almacenamiento compartid
 - Flutter y Dart compatibles con las versiones declaradas en `pubspec.yaml`.
 - Android Studio y un emulador Android o dispositivo con depuración USB.
 
+## Configurar la API
+
+La URL base se establece al compilar con `--dart-define=API_BASE_URL=...`; no
+hay una URL de API incorporada en el código.
+
+Para desarrollo en el emulador Android:
+
+```powershell
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
+```
+
+En un dispositivo físico, usa una URL HTTP accesible desde ese dispositivo y
+desde el backend. Para compilar release, configura el host HTTPS de producción:
+
+```powershell
+flutter build apk --release --dart-define=API_BASE_URL=https://api.example.com
+```
+
+No uses URLs HTTP ni hosts de desarrollo en una compilación de producción.
+
 ## Ejecutar y validar
 
 ```powershell
 flutter pub get
 flutter analyze
 flutter test
-flutter run
 ```
 
 Para seleccionar un dispositivo concreto, consulta `flutter devices` y usa
-`flutter run -d <device-id>`.
+`flutter run -d <device-id> --dart-define=API_BASE_URL=<api-url>`.
 
 ## Persistencia
 
