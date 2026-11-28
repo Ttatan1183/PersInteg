@@ -3,6 +3,7 @@
 //El controlador NO tiene lógica de negocio — solo recibe la petición y se la pasa al service.
 
 import { Controller, Post, Body } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -14,6 +15,7 @@ interface AuthTokenResponse {
 }
 
 @Controller('auth')
+@Throttle({ default: { limit: 5, ttl: 60_000 } })
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
