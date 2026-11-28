@@ -32,6 +32,11 @@ class DashboardScreen extends ConsumerWidget {
               }
             },
           ),
+          IconButton(
+            tooltip: 'Eliminar cuenta',
+            icon: const Icon(Icons.delete_forever, color: AppColors.error),
+            onPressed: () => _confirmDeleteAccount(context, ref),
+          ),
         ],
       ),
       body: Center(
@@ -64,5 +69,44 @@ class DashboardScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDeleteAccount(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Eliminar cuenta'),
+        content: const Text(
+          'Esta acción eliminará tu cuenta y los datos locales de este usuario. '
+          'No se puede deshacer.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Eliminar cuenta'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) {
+      return;
+    }
+
+    try {
+      await ref.read(authControllerProvider.notifier).deleteAccount();
+    } on Object catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('No se pudo eliminar la cuenta: $error')),
+        );
+      }
+    }
   }
 }
